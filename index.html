@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arcade Déco & Moderne</title>
+<meta name="claude:search" content="Mini-site de révision ludique sur l'architecture Art déco et moderniste. On y joue à quatre jeux : trier des notions entre Art déco et Modernisme contre la montre, un memory architecte-bâtiment, une frise chronologique à remettre dans l'ordre et un Qui suis-je à indices. Style affiche Art déco, vert jade et or, avec score et record.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: arcade festive mais claire, pour réviser la veille d'une éval
+IDEA: une affiche d'exposition 1925 transformée en borne d'arcade
+PICTURE: skyline SVG — gratte-ciel déco à flèche face à une villa moderne sur pilotis
+COLOUR/TYPE: jade #0e4d45 dominant, ivoire, or #d9a521 en accent, corail pour les erreurs ; Limelight + Josefin Sans
+LAYOUT: héros affiche, onglets de jeux, une scène de jeu centrale */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1e8,#0a2420);--card:light-dark(#fffdf6,#123832);--ink:light-dark(#10211e,#eef2ea);--mut:light-dark(#4d5f5a,#a9bdb6);--jade:#0e4d45;--gold:#d9a521;--ok:#1f8a5b;--ko:#d8452e;--line:light-dark(#d9d2bd,#24524a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Josefin Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Limelight,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:10px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--jade);color:#f4f1e8;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding:clamp(24px,4vw,56px) max(5vw,16px) 0}
+.hero h1{font-size:clamp(34px,5.5vw,56px);color:var(--gold)}
+.hero p{max-width:34ch;margin:14px 0 0;color:#d7e3dd}
+.stats{display:flex;gap:20px;margin:22px 0 28px;flex-wrap:wrap}
+.stats b{display:block;font-size:30px;font-family:Limelight,serif;color:#fff}
+.stats span{font-size:14px;color:#b9cfc7}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero svg{max-height:220px}}
+</style>
+<header class="hero">
+  <div>
+    <h1>Arcade Déco & Moderne</h1>
+    <p>Quatre mini-jeux pour graver Art déco et Modernisme dans ta tête avant l'éval.</p>
+    <div class="stats"><div><b id="xp">0</b><span>points cette session</span></div><div><b id="best">0</b><span>record total</span></div></div>
+  </div>
+  <svg viewBox="0 0 520 300" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f1c94a"/><stop offset="1" stop-color="#b4841a"/></linearGradient>
+    <linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#e9efe9"/><stop offset="1" stop-color="#b9c8c2"/></linearGradient></defs>
+    <g fill="none" stroke="#d9a521" stroke-opacity=".35"><circle cx="150" cy="300" r="120"/><circle cx="150" cy="300" r="170"/><circle cx="150" cy="300" r="220"/></g>
+    <g transform="translate(110 0)">
+      <path d="M40 22 L44 80 L36 80 Z" fill="url(#g)"/>
+      <path d="M22 80 Q40 50 58 80 Z M16 104 Q40 66 64 104 Z M10 128 Q40 84 70 128Z" fill="url(#g)"/>
+      <g fill="#0e4d45" opacity=".7"><path d="M33 98l3-10 3 10zM41 98l3-10 3 10zM28 120l3-10 3 10zM46 120l3-10 3 10z"/></g>
+      <rect x="6" y="128" width="68" height="172" fill="url(#s)"/>
+      <rect x="-14" y="190" width="108" height="110" fill="#d0dbd6"/>
+      <g fill="#0e4d45" opacity=".55"><rect x="14" y="140" width="6" height="150"/><rect x="28" y="140" width="6" height="150"/><rect x="46" y="140" width="6" height="150"/><rect x="60" y="140" width="6" height="150"/></g>
+    </g>
+    <rect x="280" y="276" width="240" height="24" fill="#0a3a34"/>
+    <g fill="#e9efe9"><rect x="300" y="196" width="190" height="52" rx="2"/></g>
+    <rect x="300" y="236" width="190" height="12" fill="#b9c8c2"/>
+    <g fill="#0e4d45"><rect x="310" y="208" width="170" height="16"/></g>
+    <g fill="#e9efe9"><rect x="316" y="248" width="6" height="28"/><rect x="356" y="248" width="6" height="28"/><rect x="396" y="248" width="6" height="28"/><rect x="436" y="248" width="6" height="28"/><rect x="470" y="248" width="6" height="28"/></g>
+    <path d="M440 196 q20 -26 40 0" fill="#d9a521" opacity=".9"/>
+    <text x="150" y="294" text-anchor="middle" font-family="Josefin Sans" font-size="12" fill="#0e4d45">ART DÉCO</text>
+    <text x="395" y="292" text-anchor="middle" font-family="Josefin Sans" font-size="12" fill="#e9efe9">MODERNE</text>
+  </svg>
+</header>
+
+<style>
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:16px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+nav button{background:var(--card);border:1px solid var(--line);padding:8px 16px;font-weight:600}
+nav button[aria-pressed=true]{background:var(--jade);color:#fff;border-color:var(--jade)}
+main{max-width:980px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px) 60px}
+.lead{color:var(--mut);margin:8px 0 22px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);min-height:340px}
+.btn{background:var(--jade);color:#fff;border:0;padding:10px 22px;font-weight:700}
+.btn.gold{background:var(--gold);color:#10211e}
+.bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600;margin-bottom:18px}
+.timer{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:22px}.timer i{display:block;height:100%;background:var(--gold);transition:width .25s linear}
+.center{text-align:center}
+.big{font-family:Limelight,serif;font-size:clamp(26px,4vw,38px);margin:26px 0 30px;min-height:2.2em;display:flex;align-items:center;justify-content:center;text-wrap:balance}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.duo button{padding:18px;font-size:19px;font-weight:700;border:2px solid var(--jade);background:transparent}
+.duo button:first-child{background:var(--gold);border-color:var(--gold);color:#10211e}
+.fb{min-height:1.6em;margin-top:16px;font-weight:600}
+.ok{color:var(--ok)}.ko{color:var(--ko)}
+.end h3{font-size:34px;margin:10px 0}
+.recap{list-style:none;padding:0;margin:18px 0;text-align:left;max-width:560px;margin-inline:auto}
+.recap li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.duo button{font-size:16px;padding:14px}}
+.mc{aspect-ratio:1/0.8;border:0;background:var(--jade);color:transparent;font-size:14px;font-weight:700;padding:6px;line-height:1.2;transition:transform .2s,background .2s;position:relative}
+.mc::after{content:"◆";color:var(--gold);position:absolute;inset:0;display:grid;place-items:center;font-size:22px}
+.mc.up{background:var(--bg);color:var(--ink);border:2px solid var(--gold)}.mc.up::after,.mc.done::after{content:none}
+.mc.done{background:var(--ok);color:#fff;border:0}
+.mc.arch.up{background:light-dark(#fbefcf,#3a3216)}
+.list{display:grid;gap:10px}
+.list button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:12px 16px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.list button .n{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-family:Limelight,serif}
+.list button.sel .n{background:var(--gold);color:#10211e}
+.list button.good{border-color:var(--ok)}.list button.bad{border-color:var(--ko)}
+.list small{color:var(--mut);font-weight:400}
+.clues{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px}
+.clues li{background:var(--bg);border-left:4px solid var(--gold);padding:10px 14px;border-radius:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{padding:12px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.opts button.good{background:var(--ok);color:#fff}.opts button.bad{background:var(--ko);color:#fff}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+</style>
+<nav id="tabs">
+  <button data-g="tri" aria-pressed="true">Déco ou Moderne ?</button>
+  <button data-g="memo" aria-pressed="false">Memory</button>
+  <button data-g="frise" aria-pressed="false">Frise</button>
+  <button data-g="qui" aria-pressed="false">Qui suis-je ?</button>
+</nav>
+<main>
+  <h2 id="gt" style="font-size:34px"></h2>
+  <p class="lead" id="gl"></p>
+  <div class="stage" id="stage"></div>
+</main>
+
+<script>
+{
+const TRI=[["Garde un décor","d"],["Absence totale de décor","m"],["1918-1939, les Années folles","d"],["1918-1970","m"],["« Less is more »","m"],["Chrysler Building","d"],["Théâtre des Champs-Élysées","d"],["Piscine de Roubaix","d"],["Palais de la Porte Dorée","d"],["Villa Savoye","m"],["Fallingwater","m"],["Unité d'habitation (Marseille)","m"],["Pavillon allemand de Barcelone","m"],["Villa Cavrois","m"],["Bâtiment du Bauhaus","m"],["Opéra de Sydney","m"],["Auguste Perret","d"],["Henri Sauvage","d"],["William Van Alen","d"],["Albert Laprade","d"],["Le Corbusier","m"],["Oscar Niemeyer","m"],["Robert Mallet-Stevens","m"],["Mies van der Rohe","m"],["Décor inspiré de l'automobile","d"],["Colonnade, bas-relief, symétrie monumentale","d"],["Plan libre, murs non porteurs","m"],["Toit-terrasse, façade sans ornement","m"],["Architecture organique","m"],["Géométrise l'Art nouveau en gardant l'ornement","d"],["Lovell Health House","m"],["Eames House","m"]];
+const PAIRS=[["William Van Alen","Chrysler Building"],["Mies van der Rohe","Pavillon de Barcelone"],["Frank Lloyd Wright","Fallingwater"],["Robert Mallet-Stevens","Villa Cavrois"],["Albert Laprade","Palais de la Porte Dorée"],["Walter Gropius","Bauhaus"],["Jørn Utzon","Opéra de Sydney"],["Le Corbusier","Villa Savoye"],["Richard Neutra","Lovell Health House"],["Michel Polak","Villa Empain"],["Charles & Ray Eames","Eames House"],["Auguste Perret","Théâtre des Champs-Élysées"],["Oscar Niemeyer","Brasília"],["Federico Mariscal","Palacio de Bellas Artes"]];
+const FRISE=[["Palacio de Bellas Artes","Mexico",1904,"1904-1934"],["Fondation du Bauhaus","Walter Gropius",1919,"1919"],["Lovell Health House","Los Angeles",1927,"1927-1929"],["Chrysler Building","New York",1928,"1928-1930"],["Pavillon de Barcelone","Mies van der Rohe",1929,"1929"],["Villa Cavrois","Croix",1929,"1929-1932"],["Palais de la Porte Dorée","Paris 12e",1929,"1929-1931"],["Fallingwater","Pennsylvanie",1936,"1936-1938"],["Concours de l'Opéra de Sydney","Jørn Utzon",1956,"1956"],["Opéra de Sydney","Australie",1959,"1959-1973"],["Fallingwater classée UNESCO","",2019,"2019"],["Révolution mexicaine","stoppe Bellas Artes",1910,"1910"]];
+const QUI=[["Chrysler Building",["Je suis un gratte-ciel de 319 m.","Ma flèche a été posée en 90 minutes.","Mes décors rendent hommage à l'automobile."]],["Pavillon de Barcelone",["J'ai été construit pour une exposition en 1929.","J'ai été démoli puis reconstruit 50 ans plus tard.","Travertin, onyx, acier chromé : « Less is more »."]],["Fallingwater",["Je suis une maison familiale en Pennsylvanie.","J'ai un escalier qui descend dans l'eau.","Mes terrasses flottent au-dessus d'une cascade."]],["Villa Cavrois",["J'ai été construite pour une famille de 9 personnes.","Je suis près de Lille, à Croix.","Ma façade est en brique jaune."]],["Palais de la Porte Dorée",["Je suis dans l'est de Paris.","J'abrite un énorme aquarium tropical.","J'ai été bâti pour l'Exposition coloniale de 1931."]],["Palacio de Bellas Artes",["Les travaux ont duré de 1904 à 1934.","Une révolution a interrompu mon chantier.","Mon rideau de scène en verre montre des volcans."]],["Bauhaus",["Je suis né juste après la 1re Guerre mondiale.","Je suis une école d'art et des ateliers.","Mon fondateur est Walter Gropius."]],["Opéra de Sydney",["Mon architecte a gagné un concours en 1956.","J'ai mis 14 ans à être construit.","Mes toits en coquilles ressemblent à des voiles."]],["Villa Empain",["J'ai été offerte à l'État belge et je suis devenue musée.","Mon architecte est suisse : Michel Polak.","Je mélange raffinement Art déco et sobriété moderne."]],["Lovell Health House",["Je suis à Los Angeles.","J'ai été pensée pour la santé et le bien-être.","Je semble flotter sur un terrain très pentu ; on entre par une passerelle."]],["Eames House",["Je suis née du besoin de logements après la 2e Guerre mondiale.","Je suis faite d'acier, de verre et d'éléments préfabriqués.","Mes créateurs sont un couple de designers."]],["Brasília",["Je suis une ville entière.","Mon plan est de Lúcio Costa.","Oscar Niemeyer a dessiné mes courbes en béton armé."]]];
+
+const $=s=>document.querySelector(s),st=$("#stage");
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let xp=0,best=0,tick=null;
+try{best=+localStorage.getItem("adm-best")||0}catch(e){}
+const addXp=n=>{xp+=n;if(xp>best){best=xp;try{localStorage.setItem("adm-best",best)}catch(e){}}$("#xp").textContent=xp;$("#best").textContent=best};
+addXp(0);
+const end=(title,sub,again,extra="")=>{st.innerHTML=`<div class="center end"><h3>${title}</h3><p>${sub}</p>${extra}<div class="row"><button class="btn gold" id="again">Rejouer</button></div></div>`;$("#again").onclick=again};
+
+function tri(){
+  const deck=sh(TRI);let i=0,s=0,combo=0,t=60,miss=[];
+  st.innerHTML=`<div class="bar"><span id="ts">Score : 0</span><span id="tc"></span><span id="tt">60 s</span></div><div class="timer"><i id="ti" style="width:100%"></i></div><div class="center"><div class="big" id="tq"></div><div class="duo"><button data-a="d">Art déco</button><button data-a="m">Moderniste</button></div><div class="fb" id="tf"></div></div>`;
+  const show=()=>{$("#tq").textContent=deck[i%deck.length][0]};
+  const stop=()=>{clearInterval(tick);end(`${s} points`,`${i} réponses en 60 s.`,tri,miss.length?`<ul class="recap">${miss.slice(0,8).map(m=>`<li>${m[0]} → <b>${m[1]=="d"?"Art déco":"Moderniste"}</b></li>`).join("")}</ul>`:"<p>Aucune erreur, chapeau.</p>")};
+  st.querySelectorAll(".duo button").forEach(b=>b.onclick=()=>{
+    const c=deck[i%deck.length],f=$("#tf");
+    if(b.dataset.a==c[1]){combo++;const g=10+Math.min(combo-1,5)*2;s+=g;addXp(g);f.className="fb ok";f.textContent=`+${g}`}
+    else{combo=0;miss.push(c);f.className="fb ko";f.textContent=`Non : ${c[1]=="d"?"Art déco":"Moderniste"}`}
+    $("#ts").textContent="Score : "+s;$("#tc").textContent=combo>1?`Combo ×${combo}`:"";i++;show()});
+  show();clearInterval(tick);
+  tick=setInterval(()=>{t--;$("#tt").textContent=t+" s";$("#ti").style.width=t/60*100+"%";if(t<=0)stop()},1000);
+}
+
+function memo(){
+  const ps=sh(PAIRS).slice(0,6);let open=[],found=0,tries=0,lock=false;
+  const cards=sh(ps.flatMap((p,k)=>[{t:p[0],k,a:1},{t:p[1],k,a:0}]));
+  st.innerHTML=`<div class="bar"><span>Associe chaque architecte à son bâtiment</span><span id="mt">Essais : 0</span></div><div class="grid">${cards.map((c,i)=>`<button class="mc${c.a?" arch":""}" data-i="${i}" aria-label="Carte cachée">${c.t}</button>`).join("")}</div><div class="fb center" id="mf"></div>`;
+  st.querySelectorAll(".mc").forEach(b=>b.onclick=()=>{
+    if(lock||b.classList.contains("up")||b.classList.contains("done"))return;
+    b.classList.add("up");b.setAttribute("aria-label",b.textContent);open.push(b);
+    if(open.length<2)return;
+    tries++;$("#mt").textContent="Essais : "+tries;
+    const[x,y]=open,cx=cards[x.dataset.i],cy=cards[y.dataset.i];open=[];
+    if(cx.k==cy.k&&cx.a!=cy.a){x.classList.add("done");y.classList.add("done");found++;addXp(15);$("#mf").className="fb center ok";$("#mf").textContent=`${ps[cx.k][0]} → ${ps[cx.k][1]}`;
+      if(found==6){clearInterval(tick);setTimeout(()=>{const bonus=Math.max(0,(14-tries)*5);addXp(bonus);end("Toutes trouvées !",`${tries} essais · bonus +${bonus}`,memo,`<ul class="recap">${ps.map(p=>`<li><b>${p[0]}</b> → ${p[1]}</li>`).join("")}</ul>`)},700)}}
+    else{lock=true;setTimeout(()=>{x.classList.remove("up");y.classList.remove("up");x.setAttribute("aria-label","Carte cachée");y.setAttribute("aria-label","Carte cachée");lock=false},900)}
+  });
+}
+
+function frise(){
+  const seen=new Set(),pick=[];
+  for(const f of sh(FRISE)){if(!seen.has(f[2])){seen.add(f[2]);pick.push(f)}if(pick.length==5)break}
+  const order=[...pick].sort((a,b)=>a[2]-b[2]);let sel=[];
+  st.innerHTML=`<div class="bar"><span>Clique du plus ancien au plus récent</span><span id="fc">0 / 5</span></div><div class="list">${pick.map((f,i)=>`<button data-i="${i}"><span>${f[0]}<br><small>${f[1]}</small></span><span class="n"></span></button>`).join("")}</div><div class="row"><button class="btn" id="fr">Recommencer</button></div><div class="fb center" id="ff"></div>`;
+  const bs=[...st.querySelectorAll(".list button")];
+  $("#fr").onclick=frise;
+  bs.forEach(b=>b.onclick=()=>{
+    if(b.classList.contains("sel"))return;
+    sel.push(+b.dataset.i);b.classList.add("sel");b.querySelector(".n").textContent=sel.length;$("#fc").textContent=sel.length+" / 5";
+    if(sel.length<5)return;
+    let ok=0;sel.forEach((idx,pos)=>{const good=pick[idx]==order[pos];if(good)ok++;bs[idx].classList.add(good?"good":"bad");bs[idx].querySelector("small").textContent=pick[idx][3]+(pick[idx][1]?" · "+pick[idx][1]:"")});
+    addXp(ok*8+(ok==5?20:0));
+    $("#ff").className="fb center "+(ok==5?"ok":"ko");
+    $("#ff").innerHTML=(ok==5?"Parfait ! +60":`${ok}/5 bien placés · +${ok*8}`)+`<br><small>Bon ordre : ${order.map(o=>o[0]+" ("+o[3]+")").join(" → ")}</small>`;
+    $("#fr").textContent="Nouvelle frise";
+  });
+}
+
+function qui(){
+  const deck=sh(QUI).slice(0,6);let n=0,s=0;
+  const round=()=>{
+    if(n==deck.length)return end(`${s} points`,"Qui suis-je terminé.",qui);
+    const q=deck[n];let shown=1,done=false;
+    const opts=sh([q[0],...sh(QUI.filter(x=>x!=q).map(x=>x[0])).slice(0,3)]);
+    const draw=()=>{st.innerHTML=`<div class="bar"><span>Question ${n+1} / ${deck.length}</span><span>Score : ${s}</span></div><ul class="clues">${q[1].slice(0,shown).map(c=>`<li>${c}</li>`).join("")}</ul><div class="opts">${opts.map(o=>`<button>${o}</button>`).join("")}</div><div class="row">${shown<3?`<button class="btn" id="qh">Indice suivant (−10)</button>`:""}</div><div class="fb center" id="qf"></div>`;
+      if($("#qh"))$("#qh").onclick=()=>{if(!done){shown++;draw()}};
+      st.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
+        if(done)return;done=true;const good=b.textContent==q[0];
+        const g=good?40-(shown-1)*10:0;s+=g;addXp(g);
+        st.querySelectorAll(".opts button").forEach(x=>{if(x.textContent==q[0])x.classList.add("good");else if(x==b)x.classList.add("bad")});
+        $("#qf").className="fb center "+(good?"ok":"ko");$("#qf").textContent=good?`+${g}`:`C'était : ${q[0]}`;
+        const r=$(".row");r.innerHTML=`<button class="btn gold" id="qn">Suivant</button>`;$("#qn").onclick=()=>{n++;round()};
+      });
+    };draw();
+  };round();
+}
+
+const G={tri:[tri,"Déco ou Moderne ?","60 secondes pour classer un max de notions. Les bonnes réponses d'affilée font monter le combo."],memo:[memo,"Memory des architectes","Retourne les cartes et retrouve qui a construit quoi. Moins d'essais = plus de bonus."],frise:[frise,"Frise chronologique","Remets 5 événements dans l'ordre. Une nouvelle frise à chaque partie."],qui:[qui,"Qui suis-je ?","Devine le bâtiment avec le moins d'indices possible."]};
+const go=k=>{clearInterval(tick);document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g==k));$("#gt").textContent=G[k][1];$("#gl").textContent=G[k][2];G[k][0]()};
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>go(b.dataset.g));
+go("tri");
+}
+</script>
+</body>
+</html>
