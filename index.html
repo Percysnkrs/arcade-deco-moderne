@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arcade Déco & Moderne</title>
-<meta name="claude:search" content="Mini-site de révision ludique sur l'architecture Art déco et moderniste. On y joue à quatre jeux : trier des notions entre Art déco et Modernisme contre la montre, un memory architecte-bâtiment, une frise chronologique à remettre dans l'ordre et un Qui suis-je à indices. Style affiche Art déco, vert jade et or, avec score et record.">
+<meta name="claude:search" content="Mini-site de révision ludique sur l'architecture Art déco et moderniste. On y joue à six jeux : trier des notions entre Art déco et Modernisme contre la montre, un memory architecte-bâtiment, une frise chronologique, un Qui suis-je à indices, un grand QCM et des questions à réponse libre. Style affiche Art déco, vert jade et or, avec score et record.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -37,7 +37,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <header class="hero">
   <div>
     <h1>Arcade Déco & Moderne</h1>
-    <p>Quatre mini-jeux pour graver Art déco et Modernisme dans ta tête avant l'éval.</p>
+    <p>Six mini-jeux pour graver Art déco et Modernisme dans ta tête avant l'éval.</p>
     <div class="stats"><div><b id="xp">0</b><span>points cette session</span></div><div><b id="best">0</b><span>record total</span></div></div>
   </div>
   <svg viewBox="0 0 520 300" aria-hidden="true">
@@ -110,6 +110,8 @@ main{max-width:980px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px) 60
   <button data-g="memo" aria-pressed="false">Memory</button>
   <button data-g="frise" aria-pressed="false">Frise</button>
   <button data-g="qui" aria-pressed="false">Qui suis-je ?</button>
+  <button data-g="qcm" aria-pressed="false">Quiz géant</button>
+  <button data-g="ouv" aria-pressed="false">Réponse libre</button>
 </nav>
 <main>
   <h2 id="gt" style="font-size:34px"></h2>
@@ -119,10 +121,171 @@ main{max-width:980px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px) 60
 
 <script>
 {
-const TRI=[["Garde un décor","d"],["Absence totale de décor","m"],["1918-1939, les Années folles","d"],["1918-1970","m"],["« Less is more »","m"],["Chrysler Building","d"],["Théâtre des Champs-Élysées","d"],["Piscine de Roubaix","d"],["Palais de la Porte Dorée","d"],["Villa Savoye","m"],["Fallingwater","m"],["Unité d'habitation (Marseille)","m"],["Pavillon allemand de Barcelone","m"],["Villa Cavrois","m"],["Bâtiment du Bauhaus","m"],["Opéra de Sydney","m"],["Auguste Perret","d"],["Henri Sauvage","d"],["William Van Alen","d"],["Albert Laprade","d"],["Le Corbusier","m"],["Oscar Niemeyer","m"],["Robert Mallet-Stevens","m"],["Mies van der Rohe","m"],["Décor inspiré de l'automobile","d"],["Colonnade, bas-relief, symétrie monumentale","d"],["Plan libre, murs non porteurs","m"],["Toit-terrasse, façade sans ornement","m"],["Architecture organique","m"],["Géométrise l'Art nouveau en gardant l'ornement","d"],["Lovell Health House","m"],["Eames House","m"]];
+const TRI=[["Garde un décor","d"],["Absence totale de décor","m"],["1918-1939, les Années folles","d"],["1918-1970","m"],["« Less is more »","m"],["Chrysler Building","d"],["Théâtre des Champs-Élysées","d"],["Piscine de Roubaix","d"],["Palais de la Porte Dorée","d"],["Villa Savoye","m"],["Fallingwater","m"],["Unité d'habitation (Marseille)","m"],["Pavillon allemand de Barcelone","m"],["Villa Cavrois","m"],["Bâtiment du Bauhaus","m"],["Opéra de Sydney","m"],["Auguste Perret","d"],["Henri Sauvage","d"],["William Van Alen","d"],["Albert Laprade","d"],["Le Corbusier","m"],["Oscar Niemeyer","m"],["Robert Mallet-Stevens","m"],["Mies van der Rohe","m"],["Décor inspiré de l'automobile","d"],["Colonnade, bas-relief, symétrie monumentale","d"],["Plan libre, murs non porteurs","m"],["Toit-terrasse, façade sans ornement","m"],["Architecture organique","m"],["Géométrise l'Art nouveau en gardant l'ornement","d"],["Lovell Health House","m"],["Eames House","m"],["Walter Gropius","m"],["Frank Lloyd Wright","m"],["Richard Neutra","m"],["Jørn Utzon","m"],["Lúcio Costa","m"],["Charles & Ray Eames","m"],["Brasília","m"],["Palacio de Bellas Artes (intérieur)","d"],["Federico Mariscal","d"],["Rideau de scène en verre opalescent","d"],["Marbre rouge, bois, détails géométriques à l'intérieur","d"],["Flèche monumentale, lignes vers le haut","d"],["Grand aquarium tropical sous une façade sculptée","d"],["Façade vitrée, volumes géométriques simples","m"],["Pilotis et maison qui semble flotter","m"],["Éléments préfabriqués, acier et verre économiques","m"],["Parois en onyx, poteaux en acier chromé","m"],["Brique jaune, avant-corps et retraits","m"],["Unité des arts, fonctionnalité","m"],["Lien intérieur / extérieur par de grandes baies","m"],["Toits en coquilles de béton et céramique","m"],["Course à la hauteur à New York","d"],["Exposition coloniale internationale de 1931","d"],["Mosaïque, métal et pierre sculptée","d"],["Lilly Reich","m"]];
 const PAIRS=[["William Van Alen","Chrysler Building"],["Mies van der Rohe","Pavillon de Barcelone"],["Frank Lloyd Wright","Fallingwater"],["Robert Mallet-Stevens","Villa Cavrois"],["Albert Laprade","Palais de la Porte Dorée"],["Walter Gropius","Bauhaus"],["Jørn Utzon","Opéra de Sydney"],["Le Corbusier","Villa Savoye"],["Richard Neutra","Lovell Health House"],["Michel Polak","Villa Empain"],["Charles & Ray Eames","Eames House"],["Auguste Perret","Théâtre des Champs-Élysées"],["Oscar Niemeyer","Brasília"],["Federico Mariscal","Palacio de Bellas Artes"]];
 const FRISE=[["Palacio de Bellas Artes","Mexico",1904,"1904-1934"],["Fondation du Bauhaus","Walter Gropius",1919,"1919"],["Lovell Health House","Los Angeles",1927,"1927-1929"],["Chrysler Building","New York",1928,"1928-1930"],["Pavillon de Barcelone","Mies van der Rohe",1929,"1929"],["Villa Cavrois","Croix",1929,"1929-1932"],["Palais de la Porte Dorée","Paris 12e",1929,"1929-1931"],["Fallingwater","Pennsylvanie",1936,"1936-1938"],["Concours de l'Opéra de Sydney","Jørn Utzon",1956,"1956"],["Opéra de Sydney","Australie",1959,"1959-1973"],["Fallingwater classée UNESCO","",2019,"2019"],["Révolution mexicaine","stoppe Bellas Artes",1910,"1910"]];
 const QUI=[["Chrysler Building",["Je suis un gratte-ciel de 319 m.","Ma flèche a été posée en 90 minutes.","Mes décors rendent hommage à l'automobile."]],["Pavillon de Barcelone",["J'ai été construit pour une exposition en 1929.","J'ai été démoli puis reconstruit 50 ans plus tard.","Travertin, onyx, acier chromé : « Less is more »."]],["Fallingwater",["Je suis une maison familiale en Pennsylvanie.","J'ai un escalier qui descend dans l'eau.","Mes terrasses flottent au-dessus d'une cascade."]],["Villa Cavrois",["J'ai été construite pour une famille de 9 personnes.","Je suis près de Lille, à Croix.","Ma façade est en brique jaune."]],["Palais de la Porte Dorée",["Je suis dans l'est de Paris.","J'abrite un énorme aquarium tropical.","J'ai été bâti pour l'Exposition coloniale de 1931."]],["Palacio de Bellas Artes",["Les travaux ont duré de 1904 à 1934.","Une révolution a interrompu mon chantier.","Mon rideau de scène en verre montre des volcans."]],["Bauhaus",["Je suis né juste après la 1re Guerre mondiale.","Je suis une école d'art et des ateliers.","Mon fondateur est Walter Gropius."]],["Opéra de Sydney",["Mon architecte a gagné un concours en 1956.","J'ai mis 14 ans à être construit.","Mes toits en coquilles ressemblent à des voiles."]],["Villa Empain",["J'ai été offerte à l'État belge et je suis devenue musée.","Mon architecte est suisse : Michel Polak.","Je mélange raffinement Art déco et sobriété moderne."]],["Lovell Health House",["Je suis à Los Angeles.","J'ai été pensée pour la santé et le bien-être.","Je semble flotter sur un terrain très pentu ; on entre par une passerelle."]],["Eames House",["Je suis née du besoin de logements après la 2e Guerre mondiale.","Je suis faite d'acier, de verre et d'éléments préfabriqués.","Mes créateurs sont un couple de designers."]],["Brasília",["Je suis une ville entière.","Mon plan est de Lúcio Costa.","Oscar Niemeyer a dessiné mes courbes en béton armé."]]];
+const QCM=[
+["Quelles sont les dates de l'Art déco ?","1918-1939",["1890-1910","1918-1970","1945-1975"]],
+["Quelles sont les dates du Modernisme ?","1918-1970",["1918-1939","1890-1910","1950-2000"]],
+["Quelles sont les dates de l'Art nouveau ?","1890-1910",["1918-1939","1850-1880","1920-1950"]],
+["Comment surnomme-t-on la période de l'Art déco ?","Les Années folles",["La Belle Époque","Les Trente Glorieuses","Les Années de plomb"]],
+["De quoi s'inspire l'Art nouveau ?","De la nature et des formes organiques",["De l'automobile","Des machines industrielles","De l'Antiquité grecque"]],
+["Qu'est-ce qui caractérise l'Art déco ?","Des lignes géométriques avec un décor",["L'absence totale de décor","Des courbes végétales","Le béton brut sans finition"]],
+["Qu'est-ce qui caractérise le Modernisme ?","Géométrie, respect des volumes, pas de décor",["Ornements dorés","Courbes végétales","Colonnes antiques"]],
+["Quel architecte du cours est Art déco ?","Auguste Perret",["Le Corbusier","Mies van der Rohe","Oscar Niemeyer"]],
+["À quel mouvement appartient Henri Sauvage ?","Art déco",["Modernisme","Art nouveau","Baroque"]],
+["Où se trouve le Théâtre des Champs-Élysées ?","Paris",["Lyon","Bruxelles","New York"]],
+["Dans quelle ville se trouve la Piscine Art déco du cours ?","Roubaix",["Lille","Marseille","Nice"]],
+["Où se trouve la Villa Savoye ?","Poissy",["Croix","Marseille","Bruxelles"]],
+["Qui a conçu la Villa Savoye ?","Le Corbusier",["Robert Mallet-Stevens","Auguste Perret","Henri Sauvage"]],
+["Dans quelles villes trouve-t-on une Unité d'habitation citée en cours ?","Marseille et Briey",["Lyon et Lille","Paris et Nice","Poissy et Croix"]],
+["Qui a conçu l'Unité d'habitation ?","Le Corbusier",["Walter Gropius","Richard Neutra","Albert Laprade"]],
+["Quelle est la hauteur du Chrysler Building ?","319 m",["210 m","443 m","541 m"]],
+["Combien d'étages compte le Chrysler Building ?","77",["52","102","120"]],
+["Combien d'ascenseurs a le Chrysler Building ?","34",["12","58","100"]],
+["Combien a coûté le Chrysler Building ?","15 millions de dollars",["1 million de dollars","150 millions de dollars","2 milliards de dollars"]],
+["Quel record de vitesse le chantier du Chrysler a-t-il établi ?","4 étages par semaine",["1 étage par mois","10 étages par jour","1 étage par semaine"]],
+["Quels matériaux industriels utilise le Chrysler Building ?","Acier inoxydable, verre, brique",["Bois et pierre","Marbre blanc uniquement","Béton brut"]],
+["De quelle couleur est le marbre intérieur du Chrysler ?","Rouge",["Blanc","Noir","Vert"]],
+["Quelle surface offre le Chrysler Building ?","111 000 m²",["11 000 m²","500 000 m²","1 million de m²"]],
+["Combien de fenêtres environ a le Chrysler Building ?","3 000",["300","30 000","10 000"]],
+["Pour qui étaient les bureaux du Chrysler Building ?","Une marque automobile",["Une banque","Un journal","Une compagnie aérienne"]],
+["Quelles sont les dates du Chrysler Building ?","1928-1930",["1904-1934","1936-1938","1959-1973"]],
+["Dans quelle ville est le Palacio de Bellas Artes ?","Mexico",["Madrid","Buenos Aires","Lima"]],
+["Qui a commencé le Palacio de Bellas Artes ?","Adamo Boari",["Federico Mariscal","Leonardo Bistolfi","Michel Polak"]],
+["Quelle est la nationalité d'Adamo Boari ?","Italien",["Mexicain","Espagnol","Français"]],
+["En quelle année Boari quitte-t-il le Mexique ?","1916",["1904","1910","1934"]],
+["Qui termine le Palacio de Bellas Artes ?","Federico Mariscal",["Adamo Boari","Oscar Niemeyer","Lúcio Costa"]],
+["Dans quel style est finalement l'intérieur du Palacio de Bellas Artes ?","Art déco",["Art nouveau","Baroque","Modernisme"]],
+["Qui a réalisé les sculptures du Palacio de Bellas Artes ?","Leonardo Bistolfi",["Adamo Boari","Albert Laprade","Lilly Reich"]],
+["En quoi est le rideau de scène du Palacio de Bellas Artes ?","Verre opalescent",["Velours rouge","Bois sculpté","Acier chromé"]],
+["Quel matériau domine la façade du Palacio de Bellas Artes ?","Marbre blanc",["Brique jaune","Verre","Béton brut"]],
+["Le Palacio de Bellas Artes a remplacé…","Un ancien théâtre",["Une église","Un marché","Une gare"]],
+["Quelles sont les dates du Palacio de Bellas Artes ?","1904-1934",["1928-1930","1919-1933","1929-1932"]],
+["Quel était l'objectif du Palacio de Bellas Artes ?","Moderniser Mexico",["Accueillir le gouvernement","Servir de gare","Loger des familles"]],
+["Qui a commandé la Villa Empain ?","Louis Empain",["Paul Cavrois","Edgar Kaufmann","Philip Lovell"]],
+["Qui est l'architecte de la Villa Empain ?","Michel Polak",["Robert Mallet-Stevens","Auguste Perret","Walter Gropius"]],
+["Quelle est la nationalité de Michel Polak ?","Suisse",["Belge","Français","Allemand"]],
+["En quelle année la Villa Empain est-elle donnée à l'État belge ?","1937",["1929","1945","1969"]],
+["Que devient la Villa Empain après le don ?","Un musée",["Une école","Une ambassade","Un hôtel"]],
+["Quels matériaux mélange la Villa Empain ?","Marbres, bois et métal",["Béton brut et verre","Brique jaune","Acier chromé et onyx"]],
+["En quelle année est fondée l'école du Bauhaus ?","1919",["1913","1929","1945"]],
+["En quelle année s'arrête le Bauhaus ?","1933",["1919","1939","1945"]],
+["Après quel événement naît le Bauhaus ?","La 1re Guerre mondiale",["La 2e Guerre mondiale","La crise de 1929","La révolution mexicaine"]],
+["Quels matériaux utilise le bâtiment du Bauhaus ?","Béton armé, acier, verre",["Marbre et bois","Brique et pierre","Céramique et mosaïque"]],
+["Que propose le Bauhaus en plus de l'enseignement artistique ?","Des ateliers",["Des logements de luxe","Un musée","Un théâtre"]],
+["En quelle année est construit le Pavillon de Barcelone ?","1929",["1919","1937","1956"]],
+["Avec qui Mies van der Rohe a-t-il conçu le Pavillon de Barcelone ?","Lilly Reich",["Ray Eames","Walter Gropius","Lúcio Costa"]],
+["De quelle école Mies van der Rohe était-il directeur ?","Le Bauhaus",["Les Beaux-Arts de Paris","L'école de Chicago","L'Unesco"]],
+["Combien de temps après sa démolition le Pavillon a-t-il été reconstruit ?","Environ 50 ans",["5 ans","10 ans","100 ans"]],
+["En quoi sont les grandes parois principales du Pavillon de Barcelone ?","Onyx",["Brique jaune","Bois","Béton brut"]],
+["Quelle finition ont les poteaux en acier du Pavillon ?","Chromée",["Rouillée","Peinte en rouge","Dorée"]],
+["Combien de bassins compte le Pavillon de Barcelone ?","2",["0","1","4"]],
+["Pourquoi les visiteurs doivent-ils se balader dans le Pavillon ?","Les pièces sont asymétriques",["Il n'y a pas d'entrée","Il est souterrain","Il est en forme de labyrinthe circulaire"]],
+["Que permettent les murs non porteurs du Pavillon ?","Une organisation libre des espaces",["Plus d'étages","Moins de lumière","Une toiture en coupole"]],
+["Pour qui le Pavillon de Barcelone a-t-il été commandé ?","La République allemande",["La ville de Barcelone","Le roi d'Espagne","Le Bauhaus"]],
+["Dans quelle ville se trouve la Villa Cavrois ?","Croix",["Roubaix","Poissy","Bruxelles"]],
+["Qui a commandé la Villa Cavrois ?","Paul Cavrois",["Louis Empain","Edgar Kaufmann","Philip Lovell"]],
+["Quelles sont les dates de la Villa Cavrois ?","1929-1932",["1927-1929","1936-1938","1904-1934"]],
+["Pour combien de personnes est conçue la Villa Cavrois ?","9",["2","4","20"]],
+["De quoi s'inspire l'organisation intérieure de la Villa Cavrois ?","Des châteaux du XVIIIe siècle",["Des temples grecs","Des maisons japonaises","Des usines"]],
+["Dans quel autre domaine a travaillé Mallet-Stevens ?","Le cinéma",["La mode","L'aviation","La peinture"]],
+["En quelle année est né Robert Mallet-Stevens ?","1886",["1867","1900","1912"]],
+["Quel type de toit a la Villa Cavrois ?","Un toit-terrasse",["Un toit en ardoise","Une coupole","Des coquilles"]],
+["Pourquoi Croix a-t-elle été choisie pour la Villa Cavrois ?","Environnement sain et calme",["Proximité de la mer","Terrain en pente","Climat chaud"]],
+["Quelles sont les dates de Fallingwater ?","1936-1938",["1928-1930","1927-1929","1959-1973"]],
+["Pour quelle famille Fallingwater a-t-elle été construite ?","Kaufmann",["Cavrois","Empain","Lovell"]],
+["Près de quelle ville se trouve Fallingwater ?","Pittsburgh",["New York","Los Angeles","Chicago"]],
+["Quel matériau est essentiel à Fallingwater ?","Le béton armé",["Le marbre","La brique jaune","L'onyx"]],
+["D'où vient la pierre de Fallingwater ?","De la région",["D'Italie","D'Égypte","De Barcelone"]],
+["Quelle teinte ont les éléments métalliques de Fallingwater ?","Rouge / brun",["Doré","Chromé","Bleu"]],
+["Où mène l'escalier de Fallingwater ?","Directement dans le cours d'eau",["Sur le toit","Dans une cave","Vers un garage"]],
+["Quelles sont les pièces principales de Fallingwater ?","Salon, séjour, salle à manger",["Chambres et bureau","Cuisine et garage","Atelier et galerie"]],
+["Dans quel arrondissement de Paris est le Palais de la Porte Dorée ?","12e",["1er","8e","16e"]],
+["Quelles sont les dates du Palais de la Porte Dorée ?","1929-1931",["1904-1934","1928-1930","1936-1938"]],
+["Que trouve-t-on sur la façade du Palais de la Porte Dorée ?","Une longue colonnade et un bas-relief sculpté",["Une façade vitrée","Des coquilles en céramique","Des pilotis"]],
+["Quels matériaux utilise le Palais de la Porte Dorée ?","Pierre, béton armé, mosaïque, métal",["Verre et acier uniquement","Bois et brique","Onyx et travertin"]],
+["Qui a conçu la Lovell Health House ?","Richard Neutra",["Frank Lloyd Wright","Charles Eames","Le Corbusier"]],
+["Où se trouve la Lovell Health House ?","Los Angeles",["New York","Pittsburgh","Sydney"]],
+["Quelles sont les dates de la Lovell Health House ?","1927-1929",["1936-1938","1929-1932","1959-1973"]],
+["À quel style appartient la Lovell Health House ?","Le style international",["L'Art déco","L'Art nouveau","Le baroque"]],
+["Comment entre-t-on dans la Lovell Health House ?","Par une passerelle",["Par un ascenseur","Par un escalier dans l'eau","Par une colonnade"]],
+["Quelle structure porte la Lovell Health House ?","Une ossature métallique (poteaux et poutres)",["Des murs en pierre","Des coquilles en béton","Des colonnes en marbre"]],
+["Qui a conçu l'Eames House ?","Charles et Ray Eames",["Richard Neutra","Lilly Reich et Mies","Lúcio Costa"]],
+["Quel besoin explique l'Eames House ?","Le besoin de logements après la 2e Guerre mondiale",["Une exposition universelle","Un concours d'opéra","Une course à la hauteur"]],
+["Quels matériaux utilise l'Eames House ?","Acier, verre, éléments préfabriqués",["Marbre et bois précieux","Pierre locale","Onyx et travertin"]],
+["Qui a conçu l'Opéra de Sydney ?","Jørn Utzon",["Oscar Niemeyer","Frank Lloyd Wright","Walter Gropius"]],
+["En quelle année a lieu le concours de l'Opéra de Sydney ?","1956",["1929","1959","1973"]],
+["Quelles sont les dates de construction de l'Opéra de Sydney ?","1959-1973",["1956-1960","1936-1938","1928-1930"]],
+["En quoi sont faites les coquilles de l'Opéra de Sydney ?","Béton couvert de plaques de céramique",["Verre et acier","Bois et cuivre","Marbre blanc"]],
+["À quoi fait penser le toit de l'Opéra de Sydney ?","Des ailes / voiles",["Une pyramide","Une coupole","Un gratte-ciel"]],
+["Qui a dessiné le plan de Brasília ?","Lúcio Costa",["Oscar Niemeyer","Le Corbusier","Jørn Utzon"]],
+["Qui a dessiné les bâtiments de Brasília ?","Oscar Niemeyer",["Lúcio Costa","Richard Neutra","Albert Laprade"]],
+["Dans quel pays se trouve Brasília ?","Brésil",["Mexique","Argentine","Portugal"]],
+["Comment est le Congrès national de Brasília ?","Des tours rectangulaires et des coupoles",["Une flèche monumentale","Des coquilles en céramique","Une colonnade"]],
+["Quel principe défend Frank Lloyd Wright ?","L'architecture organique",["Less is more","L'ornement avant tout","La course à la hauteur"]],
+["Qui a dit « Less is more » ?","Mies van der Rohe",["Le Corbusier","Frank Lloyd Wright","Walter Gropius"]],
+["Quand Fallingwater a-t-elle été classée à l'UNESCO ?","2019",["1938","1973","2001"]],
+["Quel thème revient souvent dans le Modernisme selon tes notes ?","Le lien avec la nature",["La religion","La guerre","L'Antiquité"]]
+];
+const OUV=[
+["Quelles sont les dates de l'Art déco ?",["1918-1939","1918 1939"]],
+["Quelles sont les dates du Modernisme ?",["1918-1970","1918 1970"]],
+["Quel surnom donne-t-on à la période 1918-1939 ?",["annees folles"]],
+["Quel mouvement, entre 1890 et 1910, s'inspire de la nature et des courbes ?",["art nouveau"]],
+["Quelle est la grande différence entre l'Art déco et le Modernisme ?",["decor","ornement"]],
+["Cite un architecte Art déco du cours (hors Van Alen et Laprade).",["perret","sauvage"]],
+["Dans quelle ville se trouve la Piscine Art déco ?",["roubaix"]],
+["Qui a conçu la Villa Savoye ?",["le corbusier","corbusier"]],
+["Dans quelle ville est la Villa Savoye ?",["poissy"]],
+["Qui a conçu le Chrysler Building ?",["william van alen","van alen"]],
+["Quelle est la hauteur du Chrysler Building (en mètres) ?",["319"]],
+["Combien d'étages compte le Chrysler Building ?",["77"]],
+["En combien de minutes la flèche du Chrysler a-t-elle été posée ?",["90"]],
+["À quel domaine font référence les décors du Chrysler Building ?",["automobile","voiture"]],
+["Dans quelle ville est le Palacio de Bellas Artes ?",["mexico"]],
+["Quel architecte italien a commencé le Palacio de Bellas Artes ?",["adamo boari","boari"]],
+["Qui a terminé le Palacio de Bellas Artes ?",["federico mariscal","mariscal"]],
+["Quel événement de 1910 a perturbé le chantier de Bellas Artes ?",["revolution mexicaine","revolution"]],
+["Que représente le rideau de scène de Bellas Artes ?",["volcans","volcan"]],
+["Qui a réalisé les sculptures de Bellas Artes ?",["leonardo bistolfi","bistolfi"]],
+["Qui a conçu le Palais de la Porte Dorée ?",["albert laprade","laprade"]],
+["Pour quel événement a été construit le Palais de la Porte Dorée ?",["exposition coloniale"]],
+["Quel élément étonnant abrite le Palais de la Porte Dorée ?",["aquarium"]],
+["Dans quel arrondissement de Paris est le Palais de la Porte Dorée ?",["12","12e","douzieme"]],
+["Qui a commandé la Villa Empain ?",["louis empain","empain"]],
+["Qui est l'architecte de la Villa Empain ?",["michel polak","polak"]],
+["En quelle année la Villa Empain devient-elle un musée ?",["1937"]],
+["Qui a fondé le Bauhaus ?",["walter gropius","gropius"]],
+["En quelle année a été fondé le Bauhaus ?",["1919"]],
+["Cite un des principes du Bauhaus.",["unite des arts","fonctionnalite","fonctionnel","epure"]],
+["Qui a conçu le Pavillon de Barcelone ?",["mies van der rohe","mies"]],
+["Avec quelle architecte Mies a-t-il travaillé sur le Pavillon ?",["lilly reich","reich"]],
+["Quelle devise résume le Pavillon de Barcelone ?",["less is more"]],
+["En quelle année a été construit le Pavillon de Barcelone ?",["1929"]],
+["En quelle pierre sont les grandes parois du Pavillon ?",["onyx"]],
+["Quelle pierre couvre la plateforme du Pavillon ?",["travertin"]],
+["Qui a conçu la Villa Cavrois ?",["robert mallet-stevens","mallet-stevens","mallet stevens"]],
+["Dans quelle ville est la Villa Cavrois ?",["croix"]],
+["Quel matériau couvre la façade de la Villa Cavrois ?",["brique jaune","brique"]],
+["Qui a conçu Fallingwater ?",["frank lloyd wright","wright"]],
+["Dans quel État américain se trouve Fallingwater ?",["pennsylvanie","pennsylvania"]],
+["Quel principe d'architecture illustre Fallingwater ?",["architecture organique","organique"]],
+["Pour quelle famille a été construite Fallingwater ?",["kaufmann","kauffmann"]],
+["En quelle année Fallingwater a-t-elle été classée à l'UNESCO ?",["2019"]],
+["Qui a conçu la Lovell Health House ?",["richard neutra","neutra"]],
+["Dans quelle ville est la Lovell Health House ?",["los angeles","la"]],
+["Qui a conçu l'Eames House ?",["charles et ray eames","eames"]],
+["Qui a conçu l'Opéra de Sydney ?",["jorn utzon","utzon"]],
+["En quelle année a eu lieu le concours de l'Opéra de Sydney ?",["1956"]],
+["Qui a dessiné le plan de Brasília ?",["lucio costa","costa"]],
+["Quel architecte a dessiné les bâtiments de Brasília ?",["oscar niemeyer","niemeyer"]],
+["Cite les 3 matériaux phares du Modernisme.",["beton acier verre","beton verre acier","acier verre beton","acier beton verre","verre beton acier","verre acier beton"]]
+];
+const norm=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\b(et|le|la|les|l|de|du|des|un|une)\b/g," ").replace(/\s+/g," ").trim();
+const lev=(a,b)=>{const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]==b[j-1]?0:1));p=t}}return d[b.length]};
+const match=(input,acc)=>{const u=norm(input);if(!u)return false;return acc.some(a=>{const k=norm(a);if(!k)return false;if(/^\d/.test(k))return u.replace(/ /g,"").includes(k.replace(/ /g,""));if(u.includes(k)||(u.length>=4&&k.includes(u)))return true;return lev(u,k)<=Math.max(1,Math.floor(k.length/5))||u.split(" ").some(w=>w.length>=4&&lev(w,k)<=Math.floor(k.length/5))})};
 
 const $=s=>document.querySelector(s),st=$("#stage");
 const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -200,7 +363,48 @@ function qui(){
   };round();
 }
 
-const G={tri:[tri,"Déco ou Moderne ?","60 secondes pour classer un max de notions. Les bonnes réponses d'affilée font monter le combo."],memo:[memo,"Memory des architectes","Retourne les cartes et retrouve qui a construit quoi. Moins d'essais = plus de bonus."],frise:[frise,"Frise chronologique","Remets 5 événements dans l'ordre. Une nouvelle frise à chaque partie."],qui:[qui,"Qui suis-je ?","Devine le bâtiment avec le moins d'indices possible."]};
+function qcm(){
+  st.innerHTML=`<div class="center"><h3 style="font-size:28px">Combien de questions ?</h3><p class="lead">${QCM.length} questions dans la banque, tirées au hasard.</p><div class="row"><button class="btn" data-n="20">20</button><button class="btn" data-n="50">50</button><button class="btn gold" data-n="${QCM.length}">Toutes (${QCM.length})</button></div></div>`;
+  st.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>run(+b.dataset.n));
+  function run(total){
+    const deck=sh(QCM).slice(0,total);let n=0,s=0,good=0,streak=0,miss=[];
+    const ask=()=>{
+      if(n==deck.length)return end(`${good} / ${deck.length}`,`${s} points`,qcm,miss.length?`<ul class="recap">${miss.map(m=>`<li>${m[0]} → <b>${m[1]}</b></li>`).join("")}</ul>`:"<p>Sans faute !</p>");
+      const q=deck[n],opts=sh([q[1],...q[2]]);let done=false;
+      st.innerHTML=`<div class="bar"><span>Question ${n+1} / ${deck.length}</span><span>${streak>1?"Série ×"+streak:""}</span><span>Score : ${s}</span></div><div class="timer"><i style="width:${n/deck.length*100}%"></i></div><div class="big" style="font-size:clamp(20px,3vw,28px);margin:10px 0 24px">${q[0]}</div><div class="opts">${opts.map(o=>`<button>${o}</button>`).join("")}</div><div class="fb center" id="qf"></div><div class="row" id="qr"></div>`;
+      st.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
+        if(done)return;done=true;const ok=b.textContent==q[1];
+        if(ok){good++;streak++;const g=10+Math.min(streak-1,5)*2;s+=g;addXp(g);$("#qf").className="fb center ok";$("#qf").textContent="+"+g}
+        else{streak=0;miss.push(q);$("#qf").className="fb center ko";$("#qf").textContent="Réponse : "+q[1]}
+        st.querySelectorAll(".opts button").forEach(x=>{if(x.textContent==q[1])x.classList.add("good");else if(x==b)x.classList.add("bad")});
+        if(ok)setTimeout(()=>{n++;ask()},700);else{$("#qr").innerHTML=`<button class="btn gold" id="qn">Suivant</button>`;$("#qn").onclick=()=>{n++;ask()}}
+      });
+    };ask();
+  }
+}
+
+function ouv(){
+  const deck=sh(OUV).slice(0,15);let n=0,s=0,good=0,miss=[];
+  const ask=()=>{
+    if(n==deck.length)return end(`${good} / ${deck.length}`,`${s} points`,ouv,miss.length?`<ul class="recap">${miss.map(m=>`<li>${m[0]} → <b>${m[1][0]}</b></li>`).join("")}</ul>`:"<p>Sans faute !</p>");
+    const q=deck[n];let done=false;
+    st.innerHTML=`<div class="bar"><span>Question ${n+1} / ${deck.length}</span><span>Score : ${s}</span></div><div class="big" style="font-size:clamp(20px,3vw,28px);margin:10px 0 24px">${q[0]}</div><form id="of" style="display:flex;gap:10px;flex-wrap:wrap"><input id="oi" autocomplete="off" placeholder="Ta réponse…" style="flex:1 1 220px;font:inherit;font-size:17px;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px"><button class="btn" type="submit">Valider</button></form><div class="fb center" id="qf"></div><div class="row" id="qr"></div>`;
+    const inp=$("#oi");inp.focus();
+    const next=()=>{n++;ask()};
+    $("#of").onsubmit=e=>{e.preventDefault();
+      if(done){next();return}
+      if(!inp.value.trim())return;
+      done=true;inp.disabled=true;const ok=match(inp.value,q[1]);
+      if(ok){good++;s+=20;addXp(20);$("#qf").className="fb center ok";$("#qf").textContent="Correct ! +20 · Réponse attendue : "+q[1][0]}
+      else{miss.push(q);$("#qf").className="fb center ko";$("#qf").textContent="Réponse attendue : "+q[1][0];
+        $("#qr").innerHTML=`<button class="btn" id="oy" type="button">J'avais bon</button>`;
+        $("#oy").onclick=()=>{good++;s+=20;addXp(20);miss.pop();$("#qf").className="fb center ok";$("#qf").textContent="Compté juste. +20";$("#oy").remove()}}
+      $("#qr").insertAdjacentHTML("beforeend",`<button class="btn gold" id="qn" type="button">Suivant</button>`);$("#qn").onclick=next;$("#qn").focus();
+    };
+  };ask();
+}
+
+const G={ouv:[ouv,"Réponse libre","15 questions tirées au hasard parmi "+OUV.length+". Tape ta réponse : accents et petites fautes sont tolérés."],qcm:[qcm,"Quiz géant",`QCM sur tout le cours. Choisis 20, 50 ou toutes les questions. Les erreurs sont listées à la fin.`],tri:[tri,"Déco ou Moderne ?","60 secondes pour classer un max de notions. Les bonnes réponses d'affilée font monter le combo."],memo:[memo,"Memory des architectes","Retourne les cartes et retrouve qui a construit quoi. Moins d'essais = plus de bonus."],frise:[frise,"Frise chronologique","Remets 5 événements dans l'ordre. Une nouvelle frise à chaque partie."],qui:[qui,"Qui suis-je ?","Devine le bâtiment avec le moins d'indices possible."]};
 const go=k=>{clearInterval(tick);document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g==k));$("#gt").textContent=G[k][1];$("#gl").textContent=G[k][2];G[k][0]()};
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>go(b.dataset.g));
 go("tri");
